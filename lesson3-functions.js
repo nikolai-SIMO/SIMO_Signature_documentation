@@ -67,3 +67,28 @@ console.log("\nActive signatures count:", activeCount);
 // Test Function 3
 console.log("\nDisplaying signature details:");
 displaySignatureInfo(testSignatures[0]);
+
+// Task 3b: Rewrite functions using arrow syntax
+
+console.log("\n--- Arrow Function Examples ---\n!");
+
+// Arrow function 1: Simple Transformation
+const getSignatureTitle = (signature) => signature.title;
+
+// Arrow function 2: Filter active signatures
+const getActiveSignatures = (signatures) => {
+    return signatures.filter(sig => sig.isActive);
+};
+
+// Arrow function 3: Format signature display (implicit return)
+const formatSignature = (sig) => `${sig.id}: ${sig.title} (${sig.category})`;
+
+// Test arrow functions
+const testSig = testSignatures[0];
+console.log("Title only:", getSignatureTitle(testSig));
+
+const activeOnes = getActiveSignatures(testSignatures);
+console.log("\nActive signatures:", activeOnes.length);
+
+console.log("\nFormatted signatures:");
+testSignatures.forEach(sig => console.log(formatSignature(sig)));
